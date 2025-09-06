@@ -1,0 +1,55 @@
+{
+  "name": "contracts",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "mud build",
+    "clean": "forge clean && rm -rf src/**/codegen",
+    "deploy:local": ". ./.env && pnpm run build && mud deploy --profile=local --worldAddress ${WORLD_ADDRESS:-$1}",
+    "deploy:pyrope": ". ./.env && pnpm run build && mud deploy --profile=pyrope --worldAddress ${WORLD_ADDRESS:-$1}",
+    "deploy:garnet": ". ./.env && pnpm run build && mud deploy --profile=garnet --worldAddress ${WORLD_ADDRESS:-$1}",
+    "deploy:redstone": ". ./.env && pnpm run build && mud deploy --profile=redstone --worldAddress ${WORLD_ADDRESS:-$1}",
+    "dev": "pnpm mud dev-contracts",
+    "lint": "pnpm run prettier && pnpm run solhint",
+    "prettier": "prettier --write 'src/**/*.sol'",
+    "solhint": "solhint --config ./.solhint.json 'src/**/*.sol' --fix",
+    "test:deploy": "tsc --noEmit && mud test",
+    "test": ". ./.env && forge test --fork-url $RPC_URL",
+    "test-watch": ". ./.env && forge test --fork-url $RPC_URL --watch ./deploys ./script ./test --run-all",
+    "mock-data": ". ./.env && pnpm forge script ./script/MockData.s.sol:MockData --broadcast --rpc-url $RPC_URL --chain-id $CHAIN_ID --sig \"run(address)\" $WORLD_ADDRESS -vvv",
+    "configure": ". ./.env && pnpm forge script ./script/ConfigureRatio.s.sol:ConfigureRatio --broadcast --rpc-url $RPC_URL --chain-id $CHAIN_ID --sig \"run(address)\" $WORLD_ADDRESS -vvv",
+    "execute": ". ./.env && pnpm forge script ./script/Execute.s.sol:Execute --broadcast --rpc-url $RPC_URL --chain-id $CHAIN_ID --sig \"run(address)\" $WORLD_ADDRESS -vv",
+    "read": ". ./.env && pnpm forge script ./script/Read.s.sol:Read --broadcast --rpc-url $RPC_URL --chain-id $CHAIN_ID --sig \"run(address)\" $WORLD_ADDRESS -vv",
+
+    "env-stillness": "eve-frontier stillness",
+    "env-local": "eve-frontier local",
+    "set-namespace": "eve-frontier namespace",
+    "set-config": "eve-frontier ssu-config",
+    "set-key": "eve-frontier private-key"
+  },
+  "dependencies": {
+    "@eveworld/smart-object-framework-v2": "0.1.2",
+    "@eveworld/world-v2": "0.1.2",
+    "@latticexyz/cli": "2.2.22-7367a813d9b394415ba70678c4295cc90562c304",
+    "@latticexyz/schema-type": "2.2.22-7367a813d9b394415ba70678c4295cc90562c304",
+    "@latticexyz/store": "2.2.22-7367a813d9b394415ba70678c4295cc90562c304",
+    "@latticexyz/store-indexer": "2.2.22-7367a813d9b394415ba70678c4295cc90562c304",
+    "@latticexyz/explorer": "2.2.22-7367a813d9b394415ba70678c4295cc90562c304",
+    "@latticexyz/world": "2.2.22-7367a813d9b394415ba70678c4295cc90562c304",
+    "@latticexyz/world-modules": "2.2.22-7367a813d9b394415ba70678c4295cc90562c304",
+    "i": "^0.3.7",
+    "npm": "^10.8.0",
+    "eve-frontier": "file:../../../frontier-building-tool"
+  },
+  "devDependencies": {
+    "@types/node": "^18.15.11",
+    "ds-test": "https://github.com/dapphub/ds-test.git#e282159d5170298eb2455a6c05280ab5a73a4ef0",
+    "forge-std": "https://github.com/foundry-rs/forge-std.git#74cfb77e308dd188d2f58864aaf44963ae6b88b1",
+    "prettier": "^2.6.2",
+    "prettier-plugin-solidity": "1.1.3",
+    "solhint": "^3.3.7",
+    "solhint-config-mud": "2.2.22-7367a813d9b394415ba70678c4295cc90562c304",
+    "solhint-plugin-mud": "2.2.22-7367a813d9b394415ba70678c4295cc90562c304"
+  }
+}
